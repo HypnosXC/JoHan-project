@@ -59,7 +59,7 @@ function onMetadata() {
   video.controls = false;
   video.playbackRate = Number(speed.value);
   updateTime();
-  status.textContent = '2D and 3D views share the same video timeline.';
+  status.textContent = '';
 }
 video.addEventListener('loadedmetadata', onMetadata);
 if (video.readyState >= 1) onMetadata(); else setLoading(true);
@@ -67,7 +67,7 @@ video.addEventListener('play', updatePlay);
 video.addEventListener('pause', updatePlay);
 video.addEventListener('error', () => { setLoading(false); progress.disabled = true; restart.disabled = true; status.textContent = 'Video could not load. Try another sequence or use Open video.'; video.controls = true; });
 video.addEventListener('waiting', () => { status.textContent = 'Loading video…'; });
-video.addEventListener('playing', () => { status.textContent = '2D and 3D views share the same video timeline.'; });
+video.addEventListener('playing', () => { status.textContent = ''; });
 options.forEach((button, index) => button.addEventListener('click', () => {
   const next = button.dataset.sequence;
   if (next === selected) return;
